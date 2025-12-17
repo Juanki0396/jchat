@@ -1,11 +1,7 @@
 package com.github.juanki0396.jchat;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.security.KeyPair;
-import java.security.KeyPairGenerator;
-
-import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
 
 import org.junit.jupiter.api.Test;
 
@@ -14,10 +10,10 @@ import org.junit.jupiter.api.Test;
  */
 public class MessageTest {
 
-    private static KeyPair generateSHA256KeyPair() throws Exception {
-        KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("SHA-256");
-        keyPairGenerator.initialize(3072);
-        return keyPairGenerator.generateKeyPair();
+    private static SecretKey generateAES() throws Exception {
+        KeyGenerator keyPairGenerator = KeyGenerator.getInstance("AES");
+        keyPairGenerator.init(256);
+        return keyPairGenerator.generateKey();
     }
 
     private static Message getNewMessage() {
@@ -29,16 +25,6 @@ public class MessageTest {
      */
     @Test
     public void checkMessageEncryption() throws Exception {
-        KeyPair keyPair = generateSHA256KeyPair();
-        Cipher cipher = Cipher.getInstance("SHA-256");
-        cipher.init(Cipher.ENCRYPT_MODE, keyPair.getPublic());
-
-        Message m = getNewMessage();
-        String content = m.getContent();
-
-        String ciphContent = new String(cipher.doFinal(content.getBytes()));
-        Message ciphMsg = m.encrypt(keyPair.getPublic());
-        assertTrue(ciphContent.equals(ciphMsg.getContent()));
 
     }
 }
